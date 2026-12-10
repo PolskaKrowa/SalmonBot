@@ -7,7 +7,6 @@
 #   - pthread, libm (always)
 #   - libzmq  (runtime libzmq.so.5 is enough; install libzmq3-dev for headers)
 #   - curl CLI on PATH (used as an HTTP subprocess)
-#   - The engine's own board library (../src/board.c, bitboard.c, movegen.c)
 #   - OPTIONAL: FLTK 1.3 (fltk-config) — builds the master's GUI.
 #     Without FLTK the master still runs headless (console log only).
 #     Override the detection with FLTK_CONFIG=/path/to/fltk-config.
@@ -21,9 +20,9 @@ LDFLAGS := -pthread
 SRC := src/main.c src/config.c src/netcfg.c src/sha256.c src/yaml.c \
         src/util.c src/json.c src/http.c src/uci.c src/chess.c src/classify.c \
         src/books.c src/pgkey.c src/game.c src/mesh.c \
-        ../src/board.c ../src/bitboard.c ../src/movegen.c
+        src/board.c src/bitboard.c src/movegen.c
 OBJ := $(SRC:.c=.o)
-INC := -Isrc -I../include
+INC := -Isrc
 
 # ── ZeroMQ linkage detection ─────────────────────────────────────────
 ZMQ_PC   := $(shell pkg-config --libs libzmq 2>/dev/null)

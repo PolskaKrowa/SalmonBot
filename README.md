@@ -1,8 +1,8 @@
-# SalmonBot — distributed Lichess gateway for SalmonEngine
+# SalmonBot — distributed Lichess gateway for chess engines
 
 (Also known as SalmonNet)
 
-A pure-C Lichess bot client that plays **SalmonEngine** across a
+A pure-C Lichess bot client that plays a given engine across a
 **ZeroMQ star network of many machines**, so many players can play
 against it at the same time — with an **FLTK console on the master**
 in the best X11 tradition: chunky 1-bit XPM icons, engraved grey boxes
@@ -15,14 +15,14 @@ and monospaced list views.  If it works, don't fix it.
                 │  • worker enrolment & network key management     │
                 │  • engine profile & lichess settings             │
                 │ ROUTER tcp://0.0.0.0:5555   ┌──────────────┐     │
-                │  ├─ lichess event stream    │ salmonengine │     │
+                │  ├─ lichess event stream    │    engine    │     │
                 │  └─ assigns games           └──────────────┘     │
                 └──────┬────────────────────┬──────────────────────┘
          authenticated │                    │  authenticated
       ┌── worker ──────▼─┐       ┌── worker ▼──────────┐
       │ DEALER, --worker │       │ DEALER, --worker    │
       │ ┌──────────────┐ │       │ ┌──────────────┐    │
-      │ │ salmonengine │ │  ...  │ │ salmonengine │    │
+      │ │    engine    │ │  ...  │ │    engine    │    │
       │ └──────────────┘ │       │ └──────────────┘    │
       └──────────────────┘       └─────────────────────┘
 ```
